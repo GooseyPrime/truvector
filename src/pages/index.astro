@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Arithmetic from '../components/Arithmetic.astro';
+import { SUPPORT_EMAIL, SUPPORT_INCLUDE_NOTE, SUPPORT_MAILTO } from '../lib/site-config';
 ---
 <Base
   title="TruVector — A checkpoint for AI actions"
@@ -113,8 +114,10 @@ import Arithmetic from '../components/Arithmetic.astro';
       <p class="kicker">Contact</p>
       <h2 class="suite-title reveal" id="contact-title">Talk to the person who built it.</h2>
       <p class="reveal" style="margin-top:20px;max-width:56ch">Technical questions, research correspondence and partnership conversations all reach the same inbox, and the reply comes from the engineer.</p>
+      <p class="reveal caption" style="margin-top:16px;max-width:56ch">Product support: <a href={SUPPORT_MAILTO}>{SUPPORT_EMAIL}</a>. {SUPPORT_INCLUDE_NOTE}</p>
       <div class="actions reveal" style="margin-top:36px">
         <a class="btn btn--primary" href="/investors#request">Request materials</a>
+        <a class="btn btn--secondary" href={SUPPORT_MAILTO}>{SUPPORT_EMAIL}</a>
         <a class="btn btn--secondary" href="mailto:brandon@intellmeai.com">brandon@intellmeai.com</a>
       </div>
     </div>

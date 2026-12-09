@@ -117,7 +117,7 @@ a:not([class]):hover { color: var(--ivory); text-decoration-color: var(--champag
 }
 .suite--flagship { max-width: calc(var(--measure-flagship) + var(--gutter) * 2); }
 
-section[id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
+section[id], h2[id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
 
 .room { padding-block: 80px; }
 @media (min-width: 1024px) { .room { padding-block: 128px; } }
@@ -146,7 +146,8 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 24px); }
 
 /* --- buttons: three ranks only, no shadows ------------------- */
 .btn {
-  display: inline-flex; align-items: center; gap: 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 44px;
   font-family: var(--body); font-weight: 500; font-size: 14px;
   letter-spacing: 0.04em; line-height: 1;
   padding: 15px 22px;

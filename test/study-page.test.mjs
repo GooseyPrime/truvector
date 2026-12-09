@@ -32,6 +32,29 @@ check('study page draws both decision tables from the report',
 check('study page states the weak spot and the limits plainly',
   study.includes('The weak spot is recent events.') && study.includes('25 of 40') &&
     study.includes('One test set, built by the same team.') && study.includes('It would be disproved'));
+const heroMatch = study.match(/<p class="hero-support"[^>]*>([\s\S]*?)<\/p>/);
+const heroText = heroMatch ? heroMatch[1] : '';
+check(
+  'study hero paragraph puts a caveat linked to "What the study does not show" beside 101/300 and 282/300',
+  heroText.includes('101 of 300') &&
+    heroText.includes('282 of 300') &&
+    heroText.includes('recent events were the weak spot') &&
+    heroText.includes('href="#s-limits">What the study does not show</a>'),
+  heroText
+);
+const studyPdfButtons = study.match(/<a\b[^>]*href="\/working-papers\/WP-04\.pdf"[^>]*>Read WP-04 PDF<\/a>/g) || [];
+check(
+  'study page PDF CTA buttons open in a new tab with rel="noopener" and larger-screen note',
+  studyPdfButtons.length === 2 &&
+    studyPdfButtons.every(
+      (tag) =>
+        tag.includes('class="btn ') &&
+        tag.includes('target="_blank"') &&
+        tag.includes('rel="noopener"')
+    ) &&
+    study.includes('reads best on a larger screen'),
+  `found ${studyPdfButtons.length} study PDF buttons`
+);
 check('every section of the study page ends in plain terms',
   (study.match(/<strong>In plain terms\.<\/strong>/g) || []).length === 8);
 check('the graphics need no script',

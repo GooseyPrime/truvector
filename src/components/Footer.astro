@@ -1,4 +1,5 @@
 ---
+import { SUPPORT_EMAIL, SUPPORT_INCLUDE_NOTE, SUPPORT_MAILTO } from '../lib/site-config';
 // Evaluated at build time, so a redeploy keeps this current without an edit.
 const year = new Date().getFullYear();
 ---
@@ -23,9 +24,12 @@ const year = new Date().getFullYear();
       <span>&copy; {year} InTellMe</span>
       <a href="https://www.intellmesi.com/privacy" rel="noopener">Privacy</a>
       <a href="https://www.intellmesi.com/terms" rel="noopener">Terms</a>
+      <a href={SUPPORT_MAILTO}>{SUPPORT_EMAIL}</a>
       <a href="mailto:brandon@intellmeai.com">brandon@intellmeai.com</a>
       <a href="mailto:security@intellmeai.com">security@intellmeai.com</a>
       <a href="https://www.intellmesi.com/accessibility" rel="noopener">Accessibility</a>
+      <button type="button" class="footer__pref-btn" data-open-consent>Cookie preferences</button>
     </div>
+    <p class="caption footer__support-note">Support: {SUPPORT_INCLUDE_NOTE}</p>
   </div>
 </footer>
