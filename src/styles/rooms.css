@@ -113,12 +113,20 @@
 }
 @keyframes breath { 0%, 100% { opacity: 1; } 50% { opacity: 0.96; } }
 
-.hero__inner { padding-block: 96px 72px; }
-@media (min-width: 1024px) { .hero__inner { padding-block: 140px; } }
-.hero .rule--champagne { margin-block: 40px 0; width: 48px; }
+.hero__inner { padding-block: 56px 84px; }
+@media (min-width: 1024px) { .hero__inner { padding-block: 48px 96px; } }
+.hero .rule--champagne { margin-block: 28px 0; width: 48px; }
 @media (min-width: 1024px) { .hero .rule--champagne { width: 80px; } }
-.hero .hero-support { margin-top: 32px; }
-.hero .actions { margin-top: 44px; }
+.hero .hero-support { margin-top: 22px; }
+.hero .actions { margin-top: 30px; }
+@media (max-width: 639px) {
+  .hero { align-items: flex-start; min-height: auto; }
+  .hero__inner { padding-block: 24px 64px; }
+  .hero .kicker { margin-bottom: 14px; }
+  .hero .rule--champagne { margin-block: 20px 0; }
+  .hero .hero-support { margin-top: 18px; }
+  .hero .actions { margin-top: 22px; }
+}
 
 /* --- flagship split (technology) ----------------------------- */
 .flagship { display: grid; gap: 56px; }
@@ -252,6 +260,21 @@
 .footer__legal a { color: var(--stone-text); display: inline-block; padding-block: 4px; }
 .footer__nav-link { display: inline-block; padding-block: 5px; }
 .footer__legal a:hover { color: var(--parchment); }
+.footer__pref-btn {
+  background: none; border: 0; padding: 4px 0; margin: 0;
+  font: inherit; color: var(--stone-text); cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--bronze-edge-hot);
+  text-underline-offset: 4px; text-decoration-thickness: 1px;
+  transition: color var(--t-micro) var(--ease-lobby),
+              text-decoration-color var(--t-micro) var(--ease-lobby);
+}
+.footer__pref-btn:hover { color: var(--parchment); text-decoration-color: var(--champagne); }
+.footer__support-note { margin-top: 14px; max-width: 72ch; }
+
+/* --- publication PDF actions --------------------------------- */
+.pdf-actions { margin-top: 24px; gap: 12px 16px; }
+.btn--pdf { min-height: 44px; }
+.pdf-note { display: inline-block; }
 
 /* --- cursor dust (desktop, fine pointer, motion allowed) ------ */
 #dust { position: fixed; inset: 0; z-index: 40; pointer-events: none; display: none; }
@@ -262,17 +285,37 @@
 /* --- consent bar: quiet, tokenised, never a modal --------------- */
 #consent-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px;
-  padding: 18px var(--gutter);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  padding: 14px var(--gutter);
   background: color-mix(in srgb, var(--smoked-bronze) 96%, transparent);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--bronze-edge);
 }
-#consent-bar p { margin: 0; flex: 1 1 320px; font-size: 14px; line-height: 1.5; color: var(--parchment); max-width: 72ch; }
+#consent-bar p { margin: 0; flex: 1 1 280px; font-size: 14px; line-height: 1.45; color: var(--parchment); max-width: 72ch; }
 #consent-bar a { color: var(--parchment); text-decoration: underline; text-decoration-color: var(--bronze-edge-hot); text-underline-offset: 3px; }
 #consent-bar a:hover { color: var(--ivory); text-decoration-color: var(--champagne); }
-.consent-bar__actions { display: flex; gap: 10px; flex: 0 0 auto; }
-#consent-bar .btn { padding: 11px 18px; font-size: 13px; }
+.consent-bar__actions { display: flex; flex-wrap: wrap; gap: 10px; flex: 0 0 auto; }
+#consent-bar .btn { min-height: 44px; min-width: 44px; padding: 10px 18px; font-size: 13px; }
+@media (max-width: 639px) {
+  #consent-bar {
+    gap: 8px 12px;
+    padding: 10px 16px;
+  }
+  #consent-bar p {
+    flex: 1 1 100%;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .consent-bar__actions {
+    width: 100%;
+    gap: 8px;
+  }
+  #consent-bar .btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+}
 
 /* --- maturity table: what is built, what is not ---------------- */
 .maturity { margin-top: 56px; }
